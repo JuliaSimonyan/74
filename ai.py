@@ -241,7 +241,7 @@ header, footer {
 # PAGE CONTENT
 # ==============================
 
-st.markdown("""
+st.html("""
 <div class="ai-card">
 
     <div class="ai-title">
@@ -254,7 +254,7 @@ st.markdown("""
     </div>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 question = st.text_area(
