@@ -1,13 +1,32 @@
 
 import streamlit as st
 import requests
+from groq import Groq
 
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "llama3.2:1b"
+# ==============================
+# CONFIGURATION
+# ==============================
+
+MODEL_NAME = "openai/gpt-oss-20b"
 
 TRANSLATION_URL = "https://api.mymemory.translated.net/get"
 
+
+# ==============================
+# GROQ CLIENT
+# ==============================
+
+@st.cache_resource
+def get_groq_client():
+    return Groq(
+        api_key=st.secrets["GROQ_API_KEY"]
+    )
+
+
+# ==============================
+# TEXT SPLITTING
+# ==============================
 
 def split_text(text, max_chars=450):
     """Split text into chunks without cutting words."""
@@ -19,6 +38,7 @@ def split_text(text, max_chars=450):
     for word in words:
 
         if len(word) > max_chars:
+
             if current_chunk:
                 chunks.append(current_chunk)
                 current_chunk = ""
@@ -29,12 +49,16 @@ def split_text(text, max_chars=450):
             continue
 
         if len(current_chunk) + len(word) + 1 <= max_chars:
+
             current_chunk = (
                 current_chunk + " " + word
             ).strip()
 
         else:
-            chunks.append(current_chunk)
+
+            if current_chunk:
+                chunks.append(current_chunk)
+
             current_chunk = word
 
     if current_chunk:
@@ -42,6 +66,10 @@ def split_text(text, max_chars=450):
 
     return chunks
 
+
+# ==============================
+# TRANSLATION
+# ==============================
 
 def translate_text(text, source, target):
 
@@ -51,7 +79,7 @@ def translate_text(text, source, target):
     for chunk in chunks:
 
         response = requests.get(
-            "https://api.mymemory.translated.net/get",
+            TRANSLATION_URL,
             params={
                 "q": chunk,
                 "langpair": f"{source}|{target}"
@@ -65,7 +93,10 @@ def translate_text(text, source, target):
 
         if data.get("responseStatus") != 200:
             raise Exception(
-                data.get("responseDetails", "Translation failed.")
+                data.get(
+                    "responseDetails",
+                    "Translation failed."
+                )
             )
 
         translated = data.get(
@@ -88,27 +119,11 @@ def translate_to_armenian(text):
     return translate_text(text, "en", "hy")
 
 
-def translate_to_english(text):
+# ==============================
+# AI RESPONSE
+# ==============================
 
-    return translate_text(
-        text=text,
-        source="hy",
-        target="en"
-    )
-
-
-
-def translate_to_armenian(text):
-
-    return translate_text(
-        text=text,
-        source="en",
-        target="hy"
-    )
-
-
-
-def ask_ollama(question):
+def ask_ai(question):
 
     prompt = f"""
 You are an expert educational assistant.
@@ -134,32 +149,30 @@ Student's question:
 Answer:
 """
 
-    response = requests.post(
-        OLLAMA_URL,
-        json={
-            "model": MODEL_NAME,
-            "prompt": prompt,
-            "stream": False,
-            "options": {
-                "temperature": 0.3
+    client = get_groq_client()
+
+    response = client.chat.completions.create(
+        model=MODEL_NAME,
+        messages=[
+            {
+                "role": "user",
+                "content": prompt
             }
-        },
-        timeout=180
+        ],
+        temperature=0.3
     )
 
-    response.raise_for_status()
+    answer = response.choices[0].message.content
 
-    data = response.json()
+    if not answer or not answer.strip():
+        raise Exception("AI returned an empty answer.")
 
-    answer = data.get("response", "").strip()
-
-    if not answer:
-        raise Exception("Ollama returned an empty answer.")
-
-    return answer
+    return answer.strip()
 
 
-
+# ==============================
+# PAGE DESIGN
+# ==============================
 
 st.markdown("""
 <style>
@@ -171,7 +184,12 @@ html, body, [class*="st-"] {
 }
 
 .stApp {
-    background: linear-gradient(135deg, #eaf6ff, #f7fbff, #e7f4fc);
+    background: linear-gradient(
+        135deg,
+        #eaf6ff,
+        #f7fbff,
+        #e7f4fc
+    );
 }
 
 header, footer {
@@ -219,12 +237,15 @@ header, footer {
 """, unsafe_allow_html=True)
 
 
+# ==============================
+# PAGE CONTENT
+# ==============================
 
-st.html("""
+st.markdown("""
 <div class="ai-card">
 
     <div class="ai-title">
-         Արհեստական բանականության օգնական
+        Արհեստական բանականության օգնական
     </div>
 
     <div class="ai-description">
@@ -233,7 +254,7 @@ st.html("""
     </div>
 
 </div>
-""")
+""", unsafe_allow_html=True)
 
 
 question = st.text_area(
@@ -241,7 +262,6 @@ question = st.text_area(
     placeholder="Օրինակ՝ Ինչպե՞ս լուծել քառակուսային հավասարումը...",
     height=120
 )
-
 
 
 if st.button("Ուղարկել հարցը"):
@@ -259,13 +279,13 @@ if st.button("Ուղարկել հարցը"):
                 )
 
 
-            # STEP 2: Ask Ollama in English
+            # STEP 2: Ask Groq AI
 
             with st.spinner(
                 "Արհեստական բանականությունը պատրաստում է պատասխանը..."
             ):
 
-                english_answer = ask_ollama(
+                english_answer = ask_ai(
                     english_question
                 )
 
@@ -282,20 +302,12 @@ if st.button("Ուղարկել հարցը"):
             # STEP 4: Display answer
 
             st.markdown(
-                "###Արհեստական բանականության պատասխանը"
+                "### Արհեստական բանականության պատասխանը"
             )
 
             with st.container(border=True):
-
                 st.markdown(armenian_answer)
 
-
-        except requests.exceptions.ConnectionError:
-
-            st.error(
-                "Չհաջողվեց միանալ Ollama-ին կամ թարգմանության "
-                "ծառայությանը։ Ստուգիր ինտերնետային կապը և Ollama-ն։"
-            )
 
         except requests.exceptions.Timeout:
 
@@ -303,31 +315,41 @@ if st.button("Ուղարկել հարցը"):
                 "Հարցման պատասխանը ուշանում է։ Փորձիր կրկին։"
             )
 
-        except requests.exceptions.HTTPError as e:
+        except requests.exceptions.ConnectionError:
 
             st.error(
-                f"HTTP սխալ։ {str(e)}"
+                "Չհաջողվեց միանալ թարգմանության ծառայությանը։ "
+                "Ստուգիր ինտերնետային կապը։"
             )
+
+        except requests.exceptions.HTTPError as e:
+
+            st.error(f"Թարգմանության HTTP սխալ։ {e}")
 
         except Exception as e:
 
             error_message = str(e).lower()
 
-            if "429" in error_message or "too many requests" in error_message:
+            if "429" in error_message or "rate limit" in error_message:
 
                 st.error(
-                    "Թարգմանության ծառայությունը ժամանակավորապես "
-                    "սահմանափակել է հարցումները։ Փորձիր ավելի ուշ։"
+                    "AI ծառայության հարցումների սահմանաչափը "
+                    "լրացել է։ Փորձիր ավելի ուշ։"
+                )
+
+            elif "groq_api_key" in error_message:
+
+                st.error(
+                    "GROQ_API_KEY բանալին կարգավորված չէ։ "
+                    "Ստուգիր Streamlit Secrets բաժինը։"
                 )
 
             else:
 
                 st.error(
-                    f"Սխալ տեղի ունեցավ։ {str(e)}"
+                    f"Սխալ տեղի ունեցավ։ {e}"
                 )
 
     else:
 
-        st.warning(
-            "Խնդրում ենք նախ գրել հարցը։"
-        )
+        st.warning("Խնդրում ենք նախ գրել հարցը։")
