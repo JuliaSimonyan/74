@@ -311,7 +311,7 @@ q = questions[q_index]
 
 quiz_info, quiz_main = st.columns([0.8, 1.2], gap="large")
 with quiz_info:
-    st.markdown("""
+    st.Markdown("""
     <div class="quiz-side">
         <h3>Փոքրիկ թեստ</h3>
         <p>Թեստը ներառում է պատմության, մաթեմատիկայի և հայոց լեզվի հարցեր։ Ընտրիր ճիշտ պատասխանը, ապա ստուգիր արդյունքդ։</p>
