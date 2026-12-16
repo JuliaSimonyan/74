@@ -182,7 +182,7 @@ for col, (icon, title, description, tag, image_url) in zip(subject_cols, subject
     with col:
         with st.container(border=True):
             st.image(image_url, use_container_width=True)
-            st.markdown(f"### {icon}  {title}")
+            st.markdown(f"###  {title}")
             st.write(description)
             st.markdown(f'<span class="pill">{tag}</span>', unsafe_allow_html=True)
 
