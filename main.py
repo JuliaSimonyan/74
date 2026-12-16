@@ -2,8 +2,7 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Սովորիր անսահման",
-    page_icon="🎓",
+    page_title="StreamEd",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
