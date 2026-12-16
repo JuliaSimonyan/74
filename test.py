@@ -176,7 +176,7 @@ subjects = [
     ("Մաթեմատիկա", "Բանաձևեր, քայլ առ քայլ լուծումներ և օրինակներ։", "Տեսություն և վարժություններ",
      "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=85"),
     ( "Հայոց լեզու", "Քերականական կանոններ, օրինակներ և նախադասությունների վերլուծություն։", "Կանոններ և առաջադրանքներ",
-     "https://www.levontravel.am/wp-content/uploads/2024/01/Armenian-letters.jpg"),
+     "https://www.levontravel.am/wp-content/uploads/2024/01/Armenian-letters.jpg")
 ]
 for col, (icon, title, description, tag, image_url) in zip(subject_cols, subjects):
     with col:
