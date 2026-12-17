@@ -169,23 +169,40 @@ with st.container():
 
 # SUBJECTS
 section_heading("Ուսումնական բաժիններ", "Ընտրիր առարկան և գտիր քեզ անհրաժեշտ թեման։")
+
 subject_cols = st.columns(3)
+
 subjects = [
-    ( "Հայոց պատմություն", "Պատմական իրադարձություններ, հասկացություններ և կարևոր թեմաների պարզ բացատրություններ։", "Ուսումնական նյութեր",
-     "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=900&q=85"),
-    ("Մաթեմատիկա", "Բանաձևեր, քայլ առ քայլ լուծումներ և օրինակներ։", "Տեսություն և վարժություններ",
-     "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=85"),
-    ( "Հայոց լեզու", "Քերականական կանոններ, օրինակներ և նախադասությունների վերլուծություն։", "Կանոններ և առաջադրանքներ",
-     "https://www.levontravel.am/wp-content/uploads/2024/01/Armenian-letters.jpg")
+    (
+        "Հայոց պատմություն",
+        "Պատմական իրադարձություններ, հասկացություններ և կարևոր թեմաների պարզ բացատրություններ։",
+        "Ուսումնական նյութեր",
+        "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=900&q=85"
+    ),
+    (
+        "Մաթեմատիկա",
+        "Բանաձևեր, քայլ առ քայլ լուծումներ և օրինակներ։",
+        "Տեսություն և վարժություններ",
+        "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=85"
+    ),
+    (
+        "Հայոց լեզու",
+        "Քերականական կանոններ, օրինակներ և նախադասությունների վերլուծություն։",
+        "Կանոններ և առաջադրանքներ",
+        "https://www.levontravel.am/wp-content/uploads/2024/01/Armenian-letters.jpg"
+    )
 ]
-for col, (icon, title, description, tag, image_url) in zip(subject_cols, subjects):
+
+for col, (title, description, tag, image_url) in zip(subject_cols, subjects):
     with col:
         with st.container(border=True):
             st.image(image_url, use_container_width=True)
-            st.markdown(f"###  {title}")
+            st.markdown(f"### {title}")
             st.write(description)
-            st.markdown(f'<span class="pill">{tag}</span>', unsafe_allow_html=True)
-
+            st.markdown(
+                f'<span class="pill">{tag}</span>',
+                unsafe_allow_html=True
+            )
 # MATERIALS
 section_heading("Ուսումնական նյութեր", "Կարճ բացատրություններ՝ կրկնելու և ինքնուրույն սովորելու համար։")
 materials = [
