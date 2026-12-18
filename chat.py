@@ -75,7 +75,10 @@ st.markdown("""
     --border: #dcecf3;
     --soft-blue: #e5f5fc;
 }
+.st-emotion-cache-14vh5up{
 
+display:none !important;
+}
 html, body, [class*="css"] {
     font-family: 'Noto Sans Armenian', sans-serif;
 }
