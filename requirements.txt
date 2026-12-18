@@ -1,5 +1,6 @@
 
 streamlit
+extra-streamlit-components
 requests
 groq
 supabase
