@@ -25,7 +25,6 @@ cookie_manager = stx.CookieManager(
 cookies = cookie_manager.get_all()
 
 if cookies is None:
-    st.info("Բեռնվում է մուտքի սեսիան...")
     st.stop()
 
 
@@ -232,25 +231,25 @@ def logout():
 # RESTORE LOGIN AFTER REFRESH
 # =====================================
 
-if not st.session_state.get("logged_in", False):
+saved_token = cookies.get(COOKIE_NAME)
 
-    saved_token = cookies.get(COOKIE_NAME)
+if saved_token:
+    user = restore_session(saved_token)
 
-    if saved_token:
+    if user:
+        st.session_state["logged_in"] = True
+        st.session_state["user"] = user
+        st.session_state["user_email"] = user["email"]
 
-        user = restore_session(saved_token)
+    else:
+        st.session_state["logged_in"] = False
+        st.session_state.pop("user", None)
+        st.session_state.pop("user_email", None)
 
-        if user:
-
-            st.session_state.logged_in = True
-            st.session_state.user = user
-            st.session_state.user_email = user["email"]
-
-        else:
-
-            cookie_manager.delete(COOKIE_NAME)
-
-
+else:
+    if not st.session_state.get("logged_in", False):
+        st.session_state.pop("user", None)
+        st.session_state.pop("user_email", None)
 # =====================================
 # PAGE DESIGN
 # =====================================
@@ -430,9 +429,9 @@ else:
                     key="streamed_session_set"
                 )
 
-                st.session_state.logged_in = True
-                st.session_state.user = user
-                st.session_state.user_email = user["email"]
+                st.session_state["logged_in"] = True
+                st.session_state["user"] = user
+                st.session_state["user_email"] = user["email"]
 
                 st.success("Մուտքը հաջողվեց։")
 
