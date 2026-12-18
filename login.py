@@ -19,7 +19,9 @@ if "user_email" not in st.session_state:
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500;600;700;800&display=swap');
-
+.st-emotion-cache-19gneq7 {
+display:none !important;
+}
 header, footer, [data-testid="stToolbar"] {
     display: none;
 }
