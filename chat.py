@@ -63,6 +63,10 @@ init_database()
 
 st.markdown("""
 <style>
+
+.st-emotion-cache-19gneq7 {
+display:none !important;
+}
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap');
 
 :root {
