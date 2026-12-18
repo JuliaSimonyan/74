@@ -422,19 +422,33 @@ for col, (icon, title, desc, image_url) in zip(exam_cols, exam_items):
 
 
 # PROJECTS
+
+# PROJECTS
 section_heading("Նախագծային աշխատանքներ", "Գաղափարներ և նյութեր՝ նախագծեր պատրաստելու համար։")
+
 project_cols = st.columns(2)
+
 projects = [
-    ( "Հետազոտական աշխատանք", "Սահմանիր թեման, ձևակերպիր հետազոտական հարցը, հավաքիր վստահելի տեղեկություններ և ներկայացրու եզրակացությունը։",
-     "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85"),
-    ( "Ստեղծագործական նախագիծ", "Ներկայացրու գաղափարդ պաստառի, սահիկաշարի, տեսանյութի կամ այլ ստեղծագործական ձևաչափով։",
-     "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85"),
+    (
+        "🔍",
+        "Հետազոտական աշխատանք",
+        "Սահմանիր թեման, ձևակերպիր հետազոտական հարցը, հավաքիր վստահելի տեղեկություններ և ներկայացրու եզրակացությունը։",
+        "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85"
+    ),
+    (
+        "🎨",
+        "Ստեղծագործական նախագիծ",
+        "Ներկայացրու գաղափարդ պաստառի, սահիկաշարի, տեսանյութի կամ այլ ստեղծագործական ձևաչափով։",
+        "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85"
+    ),
 ]
+
 for col, (icon, title, desc, image_url) in zip(project_cols, projects):
     with col:
         with st.container(border=True):
             st.image(image_url, use_container_width=True)
             st.markdown(f"### {icon} {title}")
             st.write(desc)
+
 
 
