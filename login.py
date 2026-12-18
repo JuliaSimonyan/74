@@ -6,27 +6,18 @@ import hashlib
 import secrets
 
 from datetime import datetime, timedelta, timezone
+import os
+from auth import init_db
 
+DB_NAME = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "streamed_users.db"
+)
 
-# =====================================
-# CONFIGURATION
-# =====================================
-
-DB_NAME = "streamed_users.db"
+init_db()
 COOKIE_NAME = "streamed_session"
 SESSION_HOURS = 1
 
-st.set_page_config(
-    page_title="Մուտք | StreamEd",
-    page_icon="📚",
-    layout="centered"
-)
-
-
-# =====================================
-# COOKIE MANAGER
-# IMPORTANT: NO CACHING!
-# =====================================
 
 cookie_manager = stx.CookieManager(
     key="streamed_cookie_manager"
@@ -372,7 +363,7 @@ if st.session_state.get("logged_in", False):
 
 else:
 
-    st.markdown("""
+    st.html("""
     <div class="login-wrapper">
 
         <div class="login-heading">
@@ -386,7 +377,7 @@ else:
         </div>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     with st.form("login_form"):
 
@@ -463,7 +454,7 @@ if not st.session_state.get("logged_in", False):
     """, unsafe_allow_html=True)
 
     if st.button(
-        "Գրանցվել 📝",
+        "Գրանցվել",
         use_container_width=True
     ):
         st.switch_page("register.py")
