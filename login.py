@@ -317,7 +317,7 @@ if st.session_state.get("logged_in", False):
 
     user = st.session_state.user
 
-    st.markdown("""
+    st.html("""
     <div class="login-wrapper">
 
         <div class="login-heading">
@@ -329,7 +329,7 @@ if st.session_state.get("logged_in", False):
         </div>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.success(
         f"Բարի գալուստ, {user['name']} {user['surname']}!"
