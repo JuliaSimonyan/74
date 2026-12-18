@@ -2,12 +2,6 @@
 import streamlit as st
 from auth import register_user
 
-st.set_page_config(
-    page_title="Գրանցում | StreamEd",
-    page_icon="📚",
-    layout="centered"
-)
-
 st.markdown("""
 <style>
 header, footer, [data-testid="stToolbar"] {
@@ -135,16 +129,12 @@ if submitted:
         )
 
         if success:
-            st.success(message)
-            st.info("Այժմ կարող եք մուտք գործել։")
-
-            if st.button("Մուտք գործել 🔐"):
-                st.switch_page("login.py")
-
+            st.session_state["registration_message"] = message
+            st.switch_page("login.py")
         else:
             st.error(message)
 
 st.markdown("---")
 
-if st.button("Վերադառնալ գլխավոր էջ 🏠"):
+if st.button("Վերադառնալ գլխավոր էջ"):
     st.switch_page("Eva.py")
