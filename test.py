@@ -389,21 +389,37 @@ with quiz_main:
 
 # EXAM PREPARATION
 section_heading("Քննություններին պատրաստվել", "Կազմակերպիր կրկնությունդ և պատրաստվիր քայլ առ քայլ։")
+
 exam_cols = st.columns(3)
+
 exam_items = [
-    ( "Թեմաների կրկնություն", "Բաժանիր նյութը փոքր թեմաների և կրկնիր հերթականությամբ։",
-     "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=900&q=85"),
-    ("Ինքնաստուգում", "Ամեն թեմայից հետո լուծիր թեստ և նշիր, թե ինչն է պետք կրկնել։",
-     "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=85"),
-    ("Պատրաստման պլան", "Սահմանիր նպատակ, ժամանակացույց և փոքր ամենօրյա առաջադրանքներ։",
-     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ_RbgKCPYcCYvA5Vh0r4gZfgtemG_V42btytkR_NxyWvCCi8RKJlSnGf7&s=10"),
+    (
+        "📚",
+        "Թեմաների կրկնություն",
+        "Բաժանիր նյութը փոքր թեմաների և կրկնիր հերթականությամբ։",
+        "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=900&q=85"
+    ),
+    (
+        "✍️",
+        "Ինքնաստուգում",
+        "Ամեն թեմայից հետո լուծիր թեստ և նշիր, թե ինչն է պետք կրկնել։",
+        "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=85"
+    ),
+    (
+        "📅",
+        "Պատրաստման պլան",
+        "Սահմանիր նպատակ, ժամանակացույց և փոքր ամենօրյա առաջադրանքներ։",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ_RbgKCPYcCYvA5Vh0r4gZfgtemG_V42btytkR_NxyWvCCi8RKJlSnGf7&s=10"
+    )
 ]
+
 for col, (icon, title, desc, image_url) in zip(exam_cols, exam_items):
     with col:
         with st.container(border=True):
             st.image(image_url, use_container_width=True)
             st.markdown(f"### {icon} {title}")
             st.write(desc)
+
 
 # PROJECTS
 section_heading("Նախագծային աշխատանքներ", "Գաղափարներ և նյութեր՝ նախագծեր պատրաստելու համար։")
