@@ -5,7 +5,10 @@ import os
 import re
 from datetime import datetime, timedelta
 
-DB_NAME = "streamed_users.db"
+DB_NAME = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "streamed_users.db"
+)
 
 
 # -----------------------------
@@ -75,11 +78,9 @@ def register_user(name, surname, email, password,
 
     password_hash, salt = hash_password(password)
 
-    try:
-        conn = sqlite3.connect(DB_NAME)
-        cursor = conn.cursor()
-
-        cursor.execute("""
+try:
+    with sqlite3.connect(DB_NAME, timeout=20) as conn:
+        conn.execute("""
             INSERT INTO users (
                 name, surname, email,
                 password_hash, password_salt,
@@ -97,13 +98,10 @@ def register_user(name, surname, email, password,
             datetime.now().isoformat()
         ))
 
-        conn.commit()
-        conn.close()
+    return True, "Գրանցումը հաջողվեց։"
 
-        return True, "Գրանցումը հաջողվեց։"
-
-    except sqlite3.IntegrityError:
-        return False, "Այս Gmail հասցեն արդեն գրանցված է։"
+except sqlite3.IntegrityError:
+    return False, "Այս Gmail հասցեն արդեն գրանցված է։"
 
 
 # -----------------------------
