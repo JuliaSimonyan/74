@@ -1,18 +1,14 @@
-
-import streamlit as st
-import extra_streamlit_components as stx
 import sqlite3
 import hashlib
-import secrets
-
-from datetime import datetime, timedelta, timezone
 import os
-from auth import init_db
+import re
+from datetime import datetime, timedelta
 
 DB_NAME = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     "streamed_users.db"
 )
+
 
 init_db()
 COOKIE_NAME = "streamed_session"
