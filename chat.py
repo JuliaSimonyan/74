@@ -125,7 +125,29 @@ header, [data-testid="stHeader"] {
     font-size: 23px;
     font-weight: 800;
 }
+/* Keep navigation visible and remove the white header background */
+header {
+    visibility: visible !important;
+}
 
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* Hide Streamlit's toolbar controls */
+[data-testid="stToolbar"] {
+    visibility: hidden !important;
+}
+
+/* Keep navigation menu visible */
+[data-testid="stAppViewContainer"] {
+    background: #eaf8fc;
+}
+
+/* Prevent content from being covered */
+[data-testid="stMainBlockContainer"] {
+    padding-top: 1rem !important;
+}
 .chat-status {
     color: var(--muted);
     font-size: 13px;
