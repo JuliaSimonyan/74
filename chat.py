@@ -75,7 +75,7 @@ st.markdown("""
     --border: #dcecf3;
     --soft-blue: #e5f5fc;
 }
-.st-emotion-cache-14vh5up{
+.st-emotion-cache-19gneq7{
 
 display:none !important;
 }
