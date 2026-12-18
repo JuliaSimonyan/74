@@ -73,32 +73,30 @@ def register_user(name, surname, email, password,
 
     password_hash, salt = hash_password(password)
 
-try:
-    with sqlite3.connect(DB_NAME, timeout=20) as conn:
-        conn.execute("""
-            INSERT INTO users (
-                name, surname, email,
-                password_hash, password_salt,
-                subjects, community, created_at
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            name.strip(),
-            surname.strip(),
-            email,
-            password_hash,
-            salt,
-            ",".join(subjects),
-            community.strip(),
-            datetime.now().isoformat()
-        ))
+    try:
+        with sqlite3.connect(DB_NAME, timeout=20) as conn:
+            conn.execute("""
+                INSERT INTO users (
+                    name, surname, email,
+                    password_hash, password_salt,
+                    subjects, community, created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                name.strip(),
+                surname.strip(),
+                email,
+                password_hash,
+                salt,
+                ",".join(subjects),
+                community.strip(),
+                datetime.now().isoformat()
+            ))
 
-    return True, "Գրանցումը հաջողվեց։"
+        return True, "Գրանցումը հաջողվեց։"
 
-except sqlite3.IntegrityError:
-    return False, "Այս Gmail հասցեն արդեն գրանցված է։"
-
-
+    except sqlite3.IntegrityError:
+        return False, "Այս Gmail հասցեն արդեն գրանցված է։"
 # -----------------------------
 # LOGIN
 # -----------------------------
