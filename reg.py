@@ -4,6 +4,9 @@ from auth import register_user
 
 st.markdown("""
 <style>
+.st-emotion-cache-19gneq7 {
+    display: none !important;
+}
 header, footer, [data-testid="stToolbar"] {
     display: none;
 }
